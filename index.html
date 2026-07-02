@@ -924,19 +924,43 @@ function toggleVer(btnEl, msgId){
   var isShort=btnEl.dataset.ver==='short';
   card.querySelectorAll('.ver-btn').forEach(function(b){b.classList.remove('active');});
   btnEl.classList.add('active');
-  card.querySelector('.ver-short').style.display=isShort?'block':'none';
-  card.querySelector('.ver-long').style.display=isShort?'none':'block';
+  var s=card.querySelector('.ver-short');
+  var l=card.querySelector('.ver-long');
+  if(s)s.style.display=isShort?'block':'none';
+  if(l)l.style.display=isShort?'none':'block';
 }
 function copyVer(id){
   var card=document.getElementById('card-'+id);
-  var active=card.querySelector('.ver-short').style.display!=='none'
-    ?card.querySelector('.ver-short p')
-    :card.querySelector('.ver-long p');
-  navigator.clipboard.writeText(active.textContent).then(function(){
-    var btns=card.querySelectorAll('.copy-btn');
-    btns.forEach(function(b){b.innerHTML='<i class="ti ti-check"></i> ¡Copiado!';});
-    setTimeout(function(){btns.forEach(function(b){b.innerHTML='<i class="ti ti-copy"></i> Copiar mensaje';});},2000);
-  });
+  // Find active version by which ver-btn is active
+  var activeBtn=card.querySelector('.ver-btn.active');
+  var isShort=!activeBtn||activeBtn.dataset.ver==='short';
+  var el=isShort?card.querySelector('.ver-short'):card.querySelector('.ver-long');
+  var text=el?el.textContent:'';
+  if(!text){return;}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){
+      showCopied(card);
+    }).catch(function(){
+      fallbackCopy(text,card);
+    });
+  } else {
+    fallbackCopy(text,card);
+  }
+}
+function fallbackCopy(text,card){
+  var ta=document.createElement('textarea');
+  ta.value=text;
+  ta.style.position='fixed';
+  ta.style.opacity='0';
+  document.body.appendChild(ta);
+  ta.focus();ta.select();
+  try{document.execCommand('copy');showCopied(card);}catch(e){}
+  document.body.removeChild(ta);
+}
+function showCopied(card){
+  var btns=card.querySelectorAll('.copy-btn');
+  btns.forEach(function(b){b.innerHTML='<i class="ti ti-check"></i> ¡Copiado!';});
+  setTimeout(function(){btns.forEach(function(b){b.innerHTML='<i class="ti ti-copy"></i> Copiar mensaje';});},2000);
 }
 
 function set(id,txt){var el=document.getElementById(id);if(el)el.textContent=txt;}
