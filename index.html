@@ -111,6 +111,14 @@ body{font-family:'Arial',sans-serif;background:#f5f5f0;color:#1a2e1a;padding:1.5
 .gen-ok{background:#e8f5e9;color:#007A57;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:600;text-align:center;margin-top:10px;display:none;border:1.5px solid #a5d6a7}
 .bfh-badge{display:inline-block;background:#F7A812;color:#1a2e1a;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;margin-left:6px}
 
+
+/* VERSION TOGGLE */
+.ver-toggle{display:flex;gap:6px;margin-bottom:8px}
+.ver-btn{padding:4px 14px;font-size:12px;font-weight:700;border:1.5px solid #c8e6c9;border-radius:20px;background:#f5fdf7;color:#555;cursor:pointer;transition:all .15s}
+.ver-btn.active{background:#008B46;color:#fff;border-color:#008B46}
+.ver-short{display:block}
+.ver-long{display:none}
+
 @media(max-width:600px){
   .grid4,.grid3{grid-template-columns:1fr 1fr}
   .res-grid,.res-grid-3{grid-template-columns:1fr}
@@ -248,10 +256,10 @@ body{font-family:'Arial',sans-serif;background:#f5f5f0;color:#1a2e1a;padding:1.5
     <div class="tab-panel active" id="t1">
       <div class="tip"><i class="ti ti-bulb"></i><b>ATENCIÓN + INTERÉS</b> — Primer contacto. El Bono de S/ 47,850 es el gancho diferenciador más poderoso de Santa Lucía — mencionarlo desde el inicio genera atención inmediata.</div>
       <div class="aida-bar"><span class="aida-tag aida-A">ATENCIÓN</span><span class="aida-tag aida-I">INTERÉS</span></div>
-      <div class="msg-card">
+      <div class="msg-card" id="card-m1">
         <div class="msg-hdr"><div class="msg-num">1</div><div class="msg-meta"><div class="msg-name">Primer contacto</div><div class="msg-when">Día 1 — dentro de la primera hora de que muestre interés</div></div><span class="pill pill-green">Apertura</span></div>
-        <div class="bubble"><p id="m1"></p></div>
-        <button class="copy-btn" onclick="copyMsg('m1')"><i class="ti ti-copy"></i> Copiar mensaje</button>
+        <div class="ver-toggle"><button class="ver-btn active" data-ver="short" onclick="toggleVer(this,'m1')">📱 Versión corta</button><button class="ver-btn" data-ver="long" onclick="toggleVer(this,'m1')">📝 Versión completa</button></div><div class="bubble"><p class="ver-short" id="m1_s"></p><p class="ver-long" id="m1_l"></p></div>
+        <button class="copy-btn" onclick="copyVer('m1')"><i class="ti ti-copy"></i> Copiar mensaje</button>
       </div>
     </div>
 
@@ -259,10 +267,10 @@ body{font-family:'Arial',sans-serif;background:#f5f5f0;color:#1a2e1a;padding:1.5
     <div class="tab-panel" id="t2">
       <div class="tip"><i class="ti ti-bulb"></i><b>INTERÉS</b> — Explica el Bono y muestra los documentos del proyecto. La combinación bono + seguridad jurídica es la propuesta de valor única de Santa Lucía.</div>
       <div class="aida-bar"><span class="aida-tag aida-I">INTERÉS</span></div>
-      <div class="msg-card">
-        <div class="msg-hdr"><div class="msg-num">2</div><div class="msg-meta"><div class="msg-name">Explicación del Bono + documentos de respaldo</div><div class="msg-when">Día 1 — tras respuesta positiva del primer contacto</div></div><span class="pill pill-trust">Bono + Confianza</span></div>
-        <div class="bubble"><p id="m2"></p></div>
-        <button class="copy-btn" onclick="copyMsg('m2')"><i class="ti ti-copy"></i> Copiar mensaje</button>
+      <div class="msg-card" id="card-m2">
+        <div class="msg-hdr"><div class="msg-num">3</div><div class="msg-meta"><div class="msg-name">Explicación del Bono + documentos de respaldo</div><div class="msg-when">Día 1 — tras respuesta positiva del primer contacto</div></div><span class="pill pill-trust">Bono + Confianza</span></div>
+        <div class="ver-toggle"><button class="ver-btn active" data-ver="short" onclick="toggleVer(this,'m2')">📱 Versión corta</button><button class="ver-btn" data-ver="long" onclick="toggleVer(this,'m2')">📝 Versión completa</button></div><div class="bubble"><p class="ver-short" id="m2_s"></p><p class="ver-long" id="m2_l"></p></div>
+        <button class="copy-btn" onclick="copyVer('m2')"><i class="ti ti-copy"></i> Copiar mensaje</button>
       </div>
     </div>
 
@@ -270,10 +278,10 @@ body{font-family:'Arial',sans-serif;background:#f5f5f0;color:#1a2e1a;padding:1.5
     <div class="tab-panel" id="t3">
       <div class="tip"><i class="ti ti-bulb"></i><b>INTERÉS + DESEO</b> — Simulación con el precio real después del Bono, la inicial de S/ 4,050 fraccionable y la cuota SIN intereses. Estos números son el cierre más fácil del mercado.</div>
       <div class="aida-bar"><span class="aida-tag aida-I">INTERÉS</span><span class="aida-tag aida-D">DESEO</span></div>
-      <div class="msg-card">
-        <div class="msg-hdr"><div class="msg-num">3</div><div class="msg-meta"><div class="msg-name">Simulación financiera personalizada</div><div class="msg-when">Día 2 — después de mostrar interés inicial</div></div><span class="pill pill-blue">Financiero</span></div>
-        <div class="bubble"><p id="m3"></p></div>
-        <button class="copy-btn" onclick="copyMsg('m3')"><i class="ti ti-copy"></i> Copiar mensaje</button>
+      <div class="msg-card" id="card-m3">
+        <div class="msg-hdr"><div class="msg-num">4</div><div class="msg-meta"><div class="msg-name">Simulación financiera personalizada</div><div class="msg-when">Día 2 — después de mostrar interés inicial</div></div><span class="pill pill-blue">Financiero</span></div>
+        <div class="ver-toggle"><button class="ver-btn active" data-ver="short" onclick="toggleVer(this,'m3')">📱 Versión corta</button><button class="ver-btn" data-ver="long" onclick="toggleVer(this,'m3')">📝 Versión completa</button></div><div class="bubble"><p class="ver-short" id="m3_s"></p><p class="ver-long" id="m3_l"></p></div>
+        <button class="copy-btn" onclick="copyVer('m3')"><i class="ti ti-copy"></i> Copiar mensaje</button>
       </div>
     </div>
 
@@ -281,26 +289,31 @@ body{font-family:'Arial',sans-serif;background:#f5f5f0;color:#1a2e1a;padding:1.5
     <div class="tab-panel" id="t4">
       <div class="tip"><i class="ti ti-bulb"></i><b>DESEO + ACCIÓN</b> — Invitación a visita. En Santa Lucía la casa modelo es el cierre — quien la ve difícilmente se va sin separar.</div>
       <div class="aida-bar"><span class="aida-tag aida-D">DESEO</span><span class="aida-tag aida-Ac">ACCIÓN</span></div>
-      <div class="msg-card">
-        <div class="msg-hdr"><div class="msg-num">4</div><div class="msg-meta"><div class="msg-name">Invitación a visita guiada</div><div class="msg-when">Día 3–4</div></div><span class="pill pill-green-lt">Visita</span></div>
-        <div class="bubble"><p id="m4"></p></div>
-        <button class="copy-btn" onclick="copyMsg('m4')"><i class="ti ti-copy"></i> Copiar mensaje</button>
+      <div class="msg-card" id="card-m4">
+        <div class="msg-hdr"><div class="msg-num">5</div><div class="msg-meta"><div class="msg-name">Invitación a visita guiada</div><div class="msg-when">Día 3–4</div></div><span class="pill pill-green-lt">Visita</span></div>
+        <div class="ver-toggle"><button class="ver-btn active" data-ver="short" onclick="toggleVer(this,'m4')">📱 Versión corta</button><button class="ver-btn" data-ver="long" onclick="toggleVer(this,'m4')">📝 Versión completa</button></div><div class="bubble"><p class="ver-short" id="m4_s"></p><p class="ver-long" id="m4_l"></p></div>
+        <button class="copy-btn" onclick="copyVer('m4')"><i class="ti ti-copy"></i> Copiar mensaje</button>
       </div>
     </div>
 
     <!-- T5 -->
     <div class="tab-panel" id="t5">
-      <div class="tip"><i class="ti ti-bulb"></i><b>ACCIÓN</b> — Confirmar cita el día anterior reduce cancelaciones. Incluye recordatorio el mismo día de la visita.</div>
+      <div class="tip"><i class="ti ti-bulb"></i><b>ACCIÓN</b> — Tres mensajes para el prospecto con cita agendada: urgencia motivacional antes de la visita, confirmación el día anterior, y recordatorio el mismo día.</div>
       <div class="aida-bar"><span class="aida-tag aida-Ac">ACCIÓN</span></div>
-      <div class="msg-card">
-        <div class="msg-hdr"><div class="msg-num">5A</div><div class="msg-meta"><div class="msg-name">Confirmación de cita (día anterior)</div><div class="msg-when">24 horas antes de la visita agendada</div></div><span class="pill pill-teal">Pre-visita</span></div>
-        <div class="bubble"><p id="m5a"></p></div>
-        <button class="copy-btn" onclick="copyMsg('m5a')"><i class="ti ti-copy"></i> Copiar mensaje</button>
+      <div class="msg-card" id="card-m5pre">
+        <div class="msg-hdr"><div class="msg-num">6A</div><div class="msg-meta"><div class="msg-name">Mensaje pre-visita — urgencia + motivación</div><div class="msg-when">Al momento de agendar la cita o un par de días antes</div></div><span class="pill pill-teal">Pre-visita</span></div>
+        <div class="ver-toggle"><button class="ver-btn active" data-ver="short" onclick="toggleVer(this,'m5pre')">📱 Versión corta</button><button class="ver-btn" data-ver="long" onclick="toggleVer(this,'m5pre')">📝 Versión completa</button></div><div class="bubble"><p class="ver-short" id="m5pre_s"></p><p class="ver-long" id="m5pre_l"></p></div>
+        <button class="copy-btn" onclick="copyVer('m5pre')"><i class="ti ti-copy"></i> Copiar mensaje</button>
       </div>
-      <div class="msg-card">
-        <div class="msg-hdr"><div class="msg-num">5B</div><div class="msg-meta"><div class="msg-name">Recordatorio día de visita</div><div class="msg-when">Mañana del día de la visita (2–3 horas antes)</div></div><span class="pill pill-teal">Pre-visita</span></div>
-        <div class="bubble"><p id="m5b"></p></div>
-        <button class="copy-btn" onclick="copyMsg('m5b')"><i class="ti ti-copy"></i> Copiar mensaje</button>
+      <div class="msg-card" id="card-m5a">
+        <div class="msg-hdr"><div class="msg-num">6B</div><div class="msg-meta"><div class="msg-name">Confirmación de cita (día anterior)</div><div class="msg-when">24 horas antes de la visita agendada</div></div><span class="pill pill-teal">Pre-visita</span></div>
+        <div class="ver-toggle"><button class="ver-btn active" data-ver="short" onclick="toggleVer(this,'m5a')">📱 Versión corta</button><button class="ver-btn" data-ver="long" onclick="toggleVer(this,'m5a')">📝 Versión completa</button></div><div class="bubble"><p class="ver-short" id="m5a_s"></p><p class="ver-long" id="m5a_l"></p></div>
+        <button class="copy-btn" onclick="copyVer('m5a')"><i class="ti ti-copy"></i> Copiar mensaje</button>
+      </div>
+      <div class="msg-card" id="card-m5b">
+        <div class="msg-hdr"><div class="msg-num">6C</div><div class="msg-meta"><div class="msg-name">Recordatorio día de visita</div><div class="msg-when">Mañana del día de la visita (2–3 horas antes)</div></div><span class="pill pill-teal">Pre-visita</span></div>
+        <div class="ver-toggle"><button class="ver-btn active" data-ver="short" onclick="toggleVer(this,'m5b')">📱 Versión corta</button><button class="ver-btn" data-ver="long" onclick="toggleVer(this,'m5b')">📝 Versión completa</button></div><div class="bubble"><p class="ver-short" id="m5b_s"></p><p class="ver-long" id="m5b_l"></p></div>
+        <button class="copy-btn" onclick="copyVer('m5b')"><i class="ti ti-copy"></i> Copiar mensaje</button>
       </div>
     </div>
 
@@ -308,10 +321,10 @@ body{font-family:'Arial',sans-serif;background:#f5f5f0;color:#1a2e1a;padding:1.5
     <div class="tab-panel" id="t6">
       <div class="tip"><i class="ti ti-bulb"></i><b>DESEO + ACCIÓN</b> — Seguimiento post-visita. Actuar dentro de las 24 horas siguientes aprovecha el entusiasmo al máximo.</div>
       <div class="aida-bar"><span class="aida-tag aida-D">DESEO</span><span class="aida-tag aida-Ac">ACCIÓN</span></div>
-      <div class="msg-card">
-        <div class="msg-hdr"><div class="msg-num">6</div><div class="msg-meta"><div class="msg-name">Seguimiento post-visita</div><div class="msg-when">Máximo 24 horas después de la visita</div></div><span class="pill pill-orange">Post-visita</span></div>
-        <div class="bubble"><p id="m6"></p></div>
-        <button class="copy-btn" onclick="copyMsg('m6')"><i class="ti ti-copy"></i> Copiar mensaje</button>
+      <div class="msg-card" id="card-m6">
+        <div class="msg-hdr"><div class="msg-num">7</div><div class="msg-meta"><div class="msg-name">Seguimiento post-visita</div><div class="msg-when">Máximo 24 horas después de la visita</div></div><span class="pill pill-orange">Post-visita</span></div>
+        <div class="ver-toggle"><button class="ver-btn active" data-ver="short" onclick="toggleVer(this,'m6')">📱 Versión corta</button><button class="ver-btn" data-ver="long" onclick="toggleVer(this,'m6')">📝 Versión completa</button></div><div class="bubble"><p class="ver-short" id="m6_s"></p><p class="ver-long" id="m6_l"></p></div>
+        <button class="copy-btn" onclick="copyVer('m6')"><i class="ti ti-copy"></i> Copiar mensaje</button>
       </div>
     </div>
 
@@ -319,10 +332,10 @@ body{font-family:'Arial',sans-serif;background:#f5f5f0;color:#1a2e1a;padding:1.5
     <div class="tab-panel" id="t7">
       <div class="tip"><i class="ti ti-bulb"></i><b>DESEO + ACCIÓN</b> — Post-videollamada. Reforzar lo visto y proponer la visita presencial como siguiente paso natural.</div>
       <div class="aida-bar"><span class="aida-tag aida-D">DESEO</span><span class="aida-tag aida-Ac">ACCIÓN</span></div>
-      <div class="msg-card">
-        <div class="msg-hdr"><div class="msg-num">7</div><div class="msg-meta"><div class="msg-name">Seguimiento post-videollamada</div><div class="msg-when">Horas después de la videollamada</div></div><span class="pill pill-blue">Post-videollamada</span></div>
-        <div class="bubble"><p id="m7"></p></div>
-        <button class="copy-btn" onclick="copyMsg('m7')"><i class="ti ti-copy"></i> Copiar mensaje</button>
+      <div class="msg-card" id="card-m7">
+        <div class="msg-hdr"><div class="msg-num">8</div><div class="msg-meta"><div class="msg-name">Seguimiento post-videollamada</div><div class="msg-when">Horas después de la videollamada</div></div><span class="pill pill-blue">Post-videollamada</span></div>
+        <div class="ver-toggle"><button class="ver-btn active" data-ver="short" onclick="toggleVer(this,'m7')">📱 Versión corta</button><button class="ver-btn" data-ver="long" onclick="toggleVer(this,'m7')">📝 Versión completa</button></div><div class="bubble"><p class="ver-short" id="m7_s"></p><p class="ver-long" id="m7_l"></p></div>
+        <button class="copy-btn" onclick="copyVer('m7')"><i class="ti ti-copy"></i> Copiar mensaje</button>
       </div>
     </div>
 
@@ -343,74 +356,74 @@ body{font-family:'Arial',sans-serif;background:#f5f5f0;color:#1a2e1a;padding:1.5
 
       <div class="sub-panel active" id="sd1">
         <div class="aida-bar"><span class="aida-tag aida-I">INTERÉS</span><span class="aida-tag aida-D">DESEO</span></div>
-        <div class="msg-card">
-          <div class="msg-hdr"><div class="msg-num">8A</div><div class="msg-meta"><div class="msg-name">Duda: el precio inicial le parece alto</div><div class="msg-when">Cuando ve el precio antes del bono y se preocupa</div></div><span class="pill pill-gray">Duda · Precio</span></div>
-          <div class="bubble"><p id="m8a"></p></div>
-          <button class="copy-btn" onclick="copyMsg('m8a')"><i class="ti ti-copy"></i> Copiar mensaje</button>
+        <div class="msg-card" id="card-m8a">
+          <div class="msg-hdr"><div class="msg-num">9A</div><div class="msg-meta"><div class="msg-name">Duda: el precio inicial le parece alto</div><div class="msg-when">Cuando ve el precio antes del bono y se preocupa</div></div><span class="pill pill-gray">Duda · Precio</span></div>
+          <div class="ver-toggle"><button class="ver-btn active" data-ver="short" onclick="toggleVer(this,'m8a')">📱 Versión corta</button><button class="ver-btn" data-ver="long" onclick="toggleVer(this,'m8a')">📝 Versión completa</button></div><div class="bubble"><p class="ver-short" id="m8a_s"></p><p class="ver-long" id="m8a_l"></p></div>
+        <button class="copy-btn" onclick="copyVer('m8a')"><i class="ti ti-copy"></i> Copiar mensaje</button>
         </div>
       </div>
       <div class="sub-panel" id="sd2">
         <div class="aida-bar"><span class="aida-tag aida-I">INTERÉS</span><span class="aida-tag aida-D">DESEO</span></div>
-        <div class="msg-card">
-          <div class="msg-hdr"><div class="msg-num">8B</div><div class="msg-meta"><div class="msg-name">Duda: le preocupa la cuota mensual</div><div class="msg-when">Cuando dice "no sé si puedo pagar la cuota"</div></div><span class="pill pill-gray">Duda · Cuota</span></div>
-          <div class="bubble"><p id="m8b"></p></div>
-          <button class="copy-btn" onclick="copyMsg('m8b')"><i class="ti ti-copy"></i> Copiar mensaje</button>
+        <div class="msg-card" id="card-m8b">
+          <div class="msg-hdr"><div class="msg-num">9B</div><div class="msg-meta"><div class="msg-name">Duda: le preocupa la cuota mensual</div><div class="msg-when">Cuando dice "no sé si puedo pagar la cuota"</div></div><span class="pill pill-gray">Duda · Cuota</span></div>
+          <div class="ver-toggle"><button class="ver-btn active" data-ver="short" onclick="toggleVer(this,'m8b')">📱 Versión corta</button><button class="ver-btn" data-ver="long" onclick="toggleVer(this,'m8b')">📝 Versión completa</button></div><div class="bubble"><p class="ver-short" id="m8b_s"></p><p class="ver-long" id="m8b_l"></p></div>
+        <button class="copy-btn" onclick="copyVer('m8b')"><i class="ti ti-copy"></i> Copiar mensaje</button>
         </div>
       </div>
       <div class="sub-panel" id="sd3">
         <div class="aida-bar"><span class="aida-tag aida-I">INTERÉS</span><span class="aida-tag aida-D">DESEO</span></div>
-        <div class="msg-card">
-          <div class="msg-hdr"><div class="msg-num">8C</div><div class="msg-meta"><div class="msg-name">Duda: le preocupa la ubicación en Ferreñafe</div><div class="msg-when">Cuando dice "Ferreñafe está lejos" o "no conozco la zona"</div></div><span class="pill pill-gray">Duda · Ubicación</span></div>
-          <div class="bubble"><p id="m8c"></p></div>
-          <button class="copy-btn" onclick="copyMsg('m8c')"><i class="ti ti-copy"></i> Copiar mensaje</button>
+        <div class="msg-card" id="card-m8c">
+          <div class="msg-hdr"><div class="msg-num">9C</div><div class="msg-meta"><div class="msg-name">Duda: le preocupa la ubicación en Ferreñafe</div><div class="msg-when">Cuando dice "Ferreñafe está lejos" o "no conozco la zona"</div></div><span class="pill pill-gray">Duda · Ubicación</span></div>
+          <div class="ver-toggle"><button class="ver-btn active" data-ver="short" onclick="toggleVer(this,'m8c')">📱 Versión corta</button><button class="ver-btn" data-ver="long" onclick="toggleVer(this,'m8c')">📝 Versión completa</button></div><div class="bubble"><p class="ver-short" id="m8c_s"></p><p class="ver-long" id="m8c_l"></p></div>
+        <button class="copy-btn" onclick="copyVer('m8c')"><i class="ti ti-copy"></i> Copiar mensaje</button>
         </div>
       </div>
       <div class="sub-panel" id="sd4">
         <div class="aida-bar"><span class="aida-tag aida-I">INTERÉS</span><span class="aida-tag aida-D">DESEO</span></div>
-        <div class="msg-card">
-          <div class="msg-hdr"><div class="msg-num">8D</div><div class="msg-meta"><div class="msg-name">Duda: no confía en la legalidad del proyecto</div><div class="msg-when">Cuando dice "¿cómo sé que es real?" o "tuve malas experiencias"</div></div><span class="pill pill-gray">Duda · Documentos</span></div>
-          <div class="bubble"><p id="m8d"></p></div>
-          <button class="copy-btn" onclick="copyMsg('m8d')"><i class="ti ti-copy"></i> Copiar mensaje</button>
+        <div class="msg-card" id="card-m8d">
+          <div class="msg-hdr"><div class="msg-num">9D</div><div class="msg-meta"><div class="msg-name">Duda: no confía en la legalidad del proyecto</div><div class="msg-when">Cuando dice "¿cómo sé que es real?" o "tuve malas experiencias"</div></div><span class="pill pill-gray">Duda · Documentos</span></div>
+          <div class="ver-toggle"><button class="ver-btn active" data-ver="short" onclick="toggleVer(this,'m8d')">📱 Versión corta</button><button class="ver-btn" data-ver="long" onclick="toggleVer(this,'m8d')">📝 Versión completa</button></div><div class="bubble"><p class="ver-short" id="m8d_s"></p><p class="ver-long" id="m8d_l"></p></div>
+        <button class="copy-btn" onclick="copyVer('m8d')"><i class="ti ti-copy"></i> Copiar mensaje</button>
         </div>
       </div>
       <div class="sub-panel" id="sd5">
         <div class="aida-bar"><span class="aida-tag aida-D">DESEO</span><span class="aida-tag aida-Ac">ACCIÓN</span></div>
-        <div class="msg-card">
-          <div class="msg-hdr"><div class="msg-num">8E</div><div class="msg-meta"><div class="msg-name">Duda: necesita consultarlo con su familia</div><div class="msg-when">Cuando dice "tengo que hablarlo con mi esposa/esposo"</div></div><span class="pill pill-gray">Duda · Familia</span></div>
-          <div class="bubble"><p id="m8e"></p></div>
-          <button class="copy-btn" onclick="copyMsg('m8e')"><i class="ti ti-copy"></i> Copiar mensaje</button>
+        <div class="msg-card" id="card-m8e">
+          <div class="msg-hdr"><div class="msg-num">9E</div><div class="msg-meta"><div class="msg-name">Duda: necesita consultarlo con su familia</div><div class="msg-when">Cuando dice "tengo que hablarlo con mi esposa/esposo"</div></div><span class="pill pill-gray">Duda · Familia</span></div>
+          <div class="ver-toggle"><button class="ver-btn active" data-ver="short" onclick="toggleVer(this,'m8e')">📱 Versión corta</button><button class="ver-btn" data-ver="long" onclick="toggleVer(this,'m8e')">📝 Versión completa</button></div><div class="bubble"><p class="ver-short" id="m8e_s"></p><p class="ver-long" id="m8e_l"></p></div>
+        <button class="copy-btn" onclick="copyVer('m8e')"><i class="ti ti-copy"></i> Copiar mensaje</button>
         </div>
       </div>
       <div class="sub-panel" id="sd6">
         <div class="aida-bar"><span class="aida-tag aida-A">ATENCIÓN</span><span class="aida-tag aida-D">DESEO</span></div>
-        <div class="msg-card">
-          <div class="msg-hdr"><div class="msg-num">8F</div><div class="msg-meta"><div class="msg-name">Duda: dice que no es el momento</div><div class="msg-when">Cuando dice "ahorita no, quizás después"</div></div><span class="pill pill-gray">Duda · Timing</span></div>
-          <div class="bubble"><p id="m8f"></p></div>
-          <button class="copy-btn" onclick="copyMsg('m8f')"><i class="ti ti-copy"></i> Copiar mensaje</button>
+        <div class="msg-card" id="card-m8f">
+          <div class="msg-hdr"><div class="msg-num">9F</div><div class="msg-meta"><div class="msg-name">Duda: dice que no es el momento</div><div class="msg-when">Cuando dice "ahorita no, quizás después"</div></div><span class="pill pill-gray">Duda · Timing</span></div>
+          <div class="ver-toggle"><button class="ver-btn active" data-ver="short" onclick="toggleVer(this,'m8f')">📱 Versión corta</button><button class="ver-btn" data-ver="long" onclick="toggleVer(this,'m8f')">📝 Versión completa</button></div><div class="bubble"><p class="ver-short" id="m8f_s"></p><p class="ver-long" id="m8f_l"></p></div>
+        <button class="copy-btn" onclick="copyVer('m8f')"><i class="ti ti-copy"></i> Copiar mensaje</button>
         </div>
       </div>
       <div class="sub-panel" id="sd7">
         <div class="aida-bar"><span class="aida-tag aida-I">INTERÉS</span><span class="aida-tag aida-D">DESEO</span></div>
-        <div class="msg-card">
-          <div class="msg-hdr"><div class="msg-num">8G</div><div class="msg-meta"><div class="msg-name">Duda: le rechazaron crédito en el banco</div><div class="msg-when">Cuando dice "el banco me rechazó" o "tengo mal historial"</div></div><span class="pill pill-gray">Duda · Financiamiento</span></div>
-          <div class="bubble"><p id="m8g"></p></div>
-          <button class="copy-btn" onclick="copyMsg('m8g')"><i class="ti ti-copy"></i> Copiar mensaje</button>
+        <div class="msg-card" id="card-m8g">
+          <div class="msg-hdr"><div class="msg-num">9G</div><div class="msg-meta"><div class="msg-name">Duda: le rechazaron crédito en el banco</div><div class="msg-when">Cuando dice "el banco me rechazó" o "tengo mal historial"</div></div><span class="pill pill-gray">Duda · Financiamiento</span></div>
+          <div class="ver-toggle"><button class="ver-btn active" data-ver="short" onclick="toggleVer(this,'m8g')">📱 Versión corta</button><button class="ver-btn" data-ver="long" onclick="toggleVer(this,'m8g')">📝 Versión completa</button></div><div class="bubble"><p class="ver-short" id="m8g_s"></p><p class="ver-long" id="m8g_l"></p></div>
+        <button class="copy-btn" onclick="copyVer('m8g')"><i class="ti ti-copy"></i> Copiar mensaje</button>
         </div>
       </div>
       <div class="sub-panel" id="sd8">
         <div class="aida-bar"><span class="aida-tag aida-I">INTERÉS</span><span class="aida-tag aida-D">DESEO</span></div>
-        <div class="msg-card">
-          <div class="msg-hdr"><div class="msg-num">8H</div><div class="msg-meta"><div class="msg-name">Duda: no cree que el Bono sea real</div><div class="msg-when">Cuando dice "¿eso del bono es verdad?" o "¿hay letra pequeña?"</div></div><span class="pill pill-bono">Duda · Bono BFH</span></div>
-          <div class="bubble"><p id="m8h"></p></div>
-          <button class="copy-btn" onclick="copyMsg('m8h')"><i class="ti ti-copy"></i> Copiar mensaje</button>
+        <div class="msg-card" id="card-m8h">
+          <div class="msg-hdr"><div class="msg-num">9H</div><div class="msg-meta"><div class="msg-name">Duda: no cree que el Bono sea real</div><div class="msg-when">Cuando dice "¿eso del bono es verdad?" o "¿hay letra pequeña?"</div></div><span class="pill pill-bono">Duda · Bono BFH</span></div>
+          <div class="ver-toggle"><button class="ver-btn active" data-ver="short" onclick="toggleVer(this,'m8h')">📱 Versión corta</button><button class="ver-btn" data-ver="long" onclick="toggleVer(this,'m8h')">📝 Versión completa</button></div><div class="bubble"><p class="ver-short" id="m8h_s"></p><p class="ver-long" id="m8h_l"></p></div>
+        <button class="copy-btn" onclick="copyVer('m8h')"><i class="ti ti-copy"></i> Copiar mensaje</button>
         </div>
       </div>
       <div class="sub-panel" id="sd9">
         <div class="aida-bar"><span class="aida-tag aida-I">INTERÉS</span><span class="aida-tag aida-D">DESEO</span></div>
-        <div class="msg-card">
-          <div class="msg-hdr"><div class="msg-num">8I</div><div class="msg-meta"><div class="msg-name">Duda: objeta que sigue siendo caro aun con el bono</div><div class="msg-when">Cuando dice "incluso con el bono está caro" o compara con otras opciones</div></div><span class="pill pill-gray">Duda · Objeción precio</span></div>
-          <div class="bubble"><p id="m8i"></p></div>
-          <button class="copy-btn" onclick="copyMsg('m8i')"><i class="ti ti-copy"></i> Copiar mensaje</button>
+        <div class="msg-card" id="card-m8i">
+          <div class="msg-hdr"><div class="msg-num">9I</div><div class="msg-meta"><div class="msg-name">Duda: objeta que sigue siendo caro aun con el bono</div><div class="msg-when">Cuando dice "incluso con el bono está caro" o compara con otras opciones</div></div><span class="pill pill-gray">Duda · Objeción precio</span></div>
+          <div class="ver-toggle"><button class="ver-btn active" data-ver="short" onclick="toggleVer(this,'m8i')">📱 Versión corta</button><button class="ver-btn" data-ver="long" onclick="toggleVer(this,'m8i')">📝 Versión completa</button></div><div class="bubble"><p class="ver-short" id="m8i_s"></p><p class="ver-long" id="m8i_l"></p></div>
+        <button class="copy-btn" onclick="copyVer('m8i')"><i class="ti ti-copy"></i> Copiar mensaje</button>
         </div>
       </div>
     </div>
@@ -419,10 +432,10 @@ body{font-family:'Arial',sans-serif;background:#f5f5f0;color:#1a2e1a;padding:1.5
     <div class="tab-panel" id="t9">
       <div class="tip"><i class="ti ti-bulb"></i><b>ATENCIÓN + DESEO</b> — Reactivación de prospecto frío. Recordar el Bono como ventana limitada es la urgencia más real de Santa Lucía.</div>
       <div class="aida-bar"><span class="aida-tag aida-A">ATENCIÓN</span><span class="aida-tag aida-D">DESEO</span></div>
-      <div class="msg-card">
-        <div class="msg-hdr"><div class="msg-num">9</div><div class="msg-meta"><div class="msg-name">Reactivación — prospecto frío</div><div class="msg-when">5–7 días sin respuesta</div></div><span class="pill pill-red">Reactivación</span></div>
-        <div class="bubble"><p id="m9"></p></div>
-        <button class="copy-btn" onclick="copyMsg('m9')"><i class="ti ti-copy"></i> Copiar mensaje</button>
+      <div class="msg-card" id="card-m9">
+        <div class="msg-hdr"><div class="msg-num">10</div><div class="msg-meta"><div class="msg-name">Reactivación — prospecto frío</div><div class="msg-when">5–7 días sin respuesta</div></div><span class="pill pill-red">Reactivación</span></div>
+        <div class="ver-toggle"><button class="ver-btn active" data-ver="short" onclick="toggleVer(this,'m9')">📱 Versión corta</button><button class="ver-btn" data-ver="long" onclick="toggleVer(this,'m9')">📝 Versión completa</button></div><div class="bubble"><p class="ver-short" id="m9_s"></p><p class="ver-long" id="m9_l"></p></div>
+        <button class="copy-btn" onclick="copyVer('m9')"><i class="ti ti-copy"></i> Copiar mensaje</button>
       </div>
     </div>
 
@@ -430,10 +443,10 @@ body{font-family:'Arial',sans-serif;background:#f5f5f0;color:#1a2e1a;padding:1.5
     <div class="tab-panel" id="t10">
       <div class="tip"><i class="ti ti-bulb"></i><b>DESEO + ACCIÓN</b> — Prueba social con voucher de venta real. Ver que otros ya aprovecharon el bono es el empujón final.</div>
       <div class="aida-bar"><span class="aida-tag aida-D">DESEO</span><span class="aida-tag aida-Ac">ACCIÓN</span></div>
-      <div class="msg-card">
-        <div class="msg-hdr"><div class="msg-num">10</div><div class="msg-meta"><div class="msg-name">Prueba social — voucher de venta real</div><div class="msg-when">Cuando el prospecto necesita validación externa para decidir</div></div><span class="pill pill-trust">Prueba social</span></div>
-        <div class="bubble"><p id="m10"></p></div>
-        <button class="copy-btn" onclick="copyMsg('m10')"><i class="ti ti-copy"></i> Copiar mensaje</button>
+      <div class="msg-card" id="card-m10">
+        <div class="msg-hdr"><div class="msg-num">11</div><div class="msg-meta"><div class="msg-name">Prueba social — voucher de venta real</div><div class="msg-when">Cuando el prospecto necesita validación externa para decidir</div></div><span class="pill pill-trust">Prueba social</span></div>
+        <div class="ver-toggle"><button class="ver-btn active" data-ver="short" onclick="toggleVer(this,'m10')">📱 Versión corta</button><button class="ver-btn" data-ver="long" onclick="toggleVer(this,'m10')">📝 Versión completa</button></div><div class="bubble"><p class="ver-short" id="m10_s"></p><p class="ver-long" id="m10_l"></p></div>
+        <button class="copy-btn" onclick="copyVer('m10')"><i class="ti ti-copy"></i> Copiar mensaje</button>
       </div>
     </div>
 
@@ -441,10 +454,10 @@ body{font-family:'Arial',sans-serif;background:#f5f5f0;color:#1a2e1a;padding:1.5
     <div class="tab-panel" id="t11">
       <div class="tip"><i class="ti ti-bulb"></i><b>ACCIÓN</b> — Prospecto que quedó en depositar pero no lo ha hecho. Mensaje cálido con los datos de pago listos.</div>
       <div class="aida-bar"><span class="aida-tag aida-Ac">ACCIÓN</span></div>
-      <div class="msg-card">
-        <div class="msg-hdr"><div class="msg-num">11</div><div class="msg-meta"><div class="msg-name">Seguimiento — pendiente depósito de inicial</div><div class="msg-when">1–2 días después del acuerdo verbal</div></div><span class="pill pill-orange">Pend. depósito</span></div>
-        <div class="bubble"><p id="m11"></p></div>
-        <button class="copy-btn" onclick="copyMsg('m11')"><i class="ti ti-copy"></i> Copiar mensaje</button>
+      <div class="msg-card" id="card-m11">
+        <div class="msg-hdr"><div class="msg-num">12</div><div class="msg-meta"><div class="msg-name">Seguimiento — pendiente depósito de inicial</div><div class="msg-when">1–2 días después del acuerdo verbal</div></div><span class="pill pill-orange">Pend. depósito</span></div>
+        <div class="ver-toggle"><button class="ver-btn active" data-ver="short" onclick="toggleVer(this,'m11')">📱 Versión corta</button><button class="ver-btn" data-ver="long" onclick="toggleVer(this,'m11')">📝 Versión completa</button></div><div class="bubble"><p class="ver-short" id="m11_s"></p><p class="ver-long" id="m11_l"></p></div>
+        <button class="copy-btn" onclick="copyVer('m11')"><i class="ti ti-copy"></i> Copiar mensaje</button>
       </div>
     </div>
 
@@ -452,10 +465,10 @@ body{font-family:'Arial',sans-serif;background:#f5f5f0;color:#1a2e1a;padding:1.5
     <div class="tab-panel" id="t12">
       <div class="tip"><i class="ti ti-bulb"></i><b>ATENCIÓN + ACCIÓN</b> — Cierre con urgencia real. Los cupos con bono son limitados — cuando se acaben, la oportunidad desaparece.</div>
       <div class="aida-bar"><span class="aida-tag aida-A">ATENCIÓN</span><span class="aida-tag aida-Ac">ACCIÓN</span></div>
-      <div class="msg-card">
-        <div class="msg-hdr"><div class="msg-num">12</div><div class="msg-meta"><div class="msg-name">Cierre con urgencia real</div><div class="msg-when">Cuando los cupos con Bono disponibles se están acabando</div></div><span class="pill pill-red">Urgencia</span></div>
-        <div class="bubble"><p id="m12"></p></div>
-        <button class="copy-btn" onclick="copyMsg('m12')"><i class="ti ti-copy"></i> Copiar mensaje</button>
+      <div class="msg-card" id="card-m12">
+        <div class="msg-hdr"><div class="msg-num">14</div><div class="msg-meta"><div class="msg-name">Cierre con urgencia real</div><div class="msg-when">Cuando los cupos con Bono disponibles se están acabando</div></div><span class="pill pill-red">Urgencia</span></div>
+        <div class="ver-toggle"><button class="ver-btn active" data-ver="short" onclick="toggleVer(this,'m12')">📱 Versión corta</button><button class="ver-btn" data-ver="long" onclick="toggleVer(this,'m12')">📝 Versión completa</button></div><div class="bubble"><p class="ver-short" id="m12_s"></p><p class="ver-long" id="m12_l"></p></div>
+        <button class="copy-btn" onclick="copyVer('m12')"><i class="ti ti-copy"></i> Copiar mensaje</button>
       </div>
     </div>
 
@@ -463,10 +476,10 @@ body{font-family:'Arial',sans-serif;background:#f5f5f0;color:#1a2e1a;padding:1.5
     <div class="tab-panel" id="t14">
       <div class="tip"><i class="ti ti-bulb"></i><b>ACCIÓN pura</b> — Propuesta de separación con la inicial de S/ 4,050 fraccionable en 3 pagos y cuentas bancarias reales.</div>
       <div class="aida-bar"><span class="aida-tag aida-Ac">ACCIÓN</span></div>
-      <div class="msg-card">
+      <div class="msg-card" id="card-m14">
         <div class="msg-hdr"><div class="msg-num">13</div><div class="msg-meta"><div class="msg-name">Propuesta de separación</div><div class="msg-when">Cuando el prospecto dice "me interesa" o muestra señales de compra</div></div><span class="pill pill-orange">Cierre separación</span></div>
-        <div class="bubble"><p id="m14"></p></div>
-        <button class="copy-btn" onclick="copyMsg('m14')"><i class="ti ti-copy"></i> Copiar mensaje</button>
+        <div class="ver-toggle"><button class="ver-btn active" data-ver="short" onclick="toggleVer(this,'m14')">📱 Versión corta</button><button class="ver-btn" data-ver="long" onclick="toggleVer(this,'m14')">📝 Versión completa</button></div><div class="bubble"><p class="ver-short" id="m14_s"></p><p class="ver-long" id="m14_l"></p></div>
+        <button class="copy-btn" onclick="copyVer('m14')"><i class="ti ti-copy"></i> Copiar mensaje</button>
       </div>
     </div>
 
@@ -474,15 +487,15 @@ body{font-family:'Arial',sans-serif;background:#f5f5f0;color:#1a2e1a;padding:1.5
     <div class="tab-panel" id="t15">
       <div class="tip"><i class="ti ti-bulb"></i><b>POST-DEPÓSITO</b> — Confirmar recepción y solicitar datos para el contrato. Coordinar fecha de firma en Notaría Rivas.</div>
       <div class="aida-bar"><span class="aida-tag aida-Ac">POST-DEPÓSITO</span></div>
-      <div class="msg-card">
-        <div class="msg-hdr"><div class="msg-num">14A</div><div class="msg-meta"><div class="msg-name">Confirmación de depósito recibido</div><div class="msg-when">Inmediatamente después de recibir el voucher</div></div><span class="pill pill-teal">Post-depósito</span></div>
-        <div class="bubble"><p id="m15a"></p></div>
-        <button class="copy-btn" onclick="copyMsg('m15a')"><i class="ti ti-copy"></i> Copiar mensaje</button>
+      <div class="msg-card" id="card-m15a">
+        <div class="msg-hdr"><div class="msg-num">15A</div><div class="msg-meta"><div class="msg-name">Confirmación de depósito recibido</div><div class="msg-when">Inmediatamente después de recibir el voucher</div></div><span class="pill pill-teal">Post-depósito</span></div>
+        <div class="ver-toggle"><button class="ver-btn active" data-ver="short" onclick="toggleVer(this,'m15a')">📱 Versión corta</button><button class="ver-btn" data-ver="long" onclick="toggleVer(this,'m15a')">📝 Versión completa</button></div><div class="bubble"><p class="ver-short" id="m15a_s"></p><p class="ver-long" id="m15a_l"></p></div>
+        <button class="copy-btn" onclick="copyVer('m15a')"><i class="ti ti-copy"></i> Copiar mensaje</button>
       </div>
-      <div class="msg-card">
-        <div class="msg-hdr"><div class="msg-num">14B</div><div class="msg-meta"><div class="msg-name">Solicitud de datos para el contrato</div><div class="msg-when">Justo después del mensaje 14A o al día siguiente</div></div><span class="pill pill-teal">Datos contrato</span></div>
-        <div class="bubble"><p id="m15b"></p></div>
-        <button class="copy-btn" onclick="copyMsg('m15b')"><i class="ti ti-copy"></i> Copiar mensaje</button>
+      <div class="msg-card" id="card-m15b">
+        <div class="msg-hdr"><div class="msg-num">15B</div><div class="msg-meta"><div class="msg-name">Solicitud de datos para el contrato</div><div class="msg-when">Justo después del mensaje 14A o al día siguiente</div></div><span class="pill pill-teal">Datos contrato</span></div>
+        <div class="ver-toggle"><button class="ver-btn active" data-ver="short" onclick="toggleVer(this,'m15b')">📱 Versión corta</button><button class="ver-btn" data-ver="long" onclick="toggleVer(this,'m15b')">📝 Versión completa</button></div><div class="bubble"><p class="ver-short" id="m15b_s"></p><p class="ver-long" id="m15b_l"></p></div>
+        <button class="copy-btn" onclick="copyVer('m15b')"><i class="ti ti-copy"></i> Copiar mensaje</button>
       </div>
     </div>
 
@@ -490,10 +503,10 @@ body{font-family:'Arial',sans-serif;background:#f5f5f0;color:#1a2e1a;padding:1.5
     <div class="tab-panel" id="t16">
       <div class="tip"><i class="ti ti-bulb"></i><b>POST-VENTA</b> — Bienvenida al nuevo propietario. Refuerza la decisión, genera referidos y siembra la relación a largo plazo.</div>
       <div class="aida-bar"><span class="aida-tag aida-Ac">POST-VENTA</span></div>
-      <div class="msg-card">
-        <div class="msg-hdr"><div class="msg-num">15</div><div class="msg-meta"><div class="msg-name">Bienvenida al nuevo propietario</div><div class="msg-when">Después de firmado el contrato</div></div><span class="pill pill-teal">Bienvenida</span></div>
-        <div class="bubble"><p id="m16"></p></div>
-        <button class="copy-btn" onclick="copyMsg('m16')"><i class="ti ti-copy"></i> Copiar mensaje</button>
+      <div class="msg-card" id="card-m16">
+        <div class="msg-hdr"><div class="msg-num">16</div><div class="msg-meta"><div class="msg-name">Felicitaciones al nuevo propietario propietario</div><div class="msg-when">Después de firmado el contrato</div></div><span class="pill pill-teal">Bienvenida</span></div>
+        <div class="ver-toggle"><button class="ver-btn active" data-ver="short" onclick="toggleVer(this,'m16')">📱 Versión corta</button><button class="ver-btn" data-ver="long" onclick="toggleVer(this,'m16')">📝 Versión completa</button></div><div class="bubble"><p class="ver-short" id="m16_s"></p><p class="ver-long" id="m16_l"></p></div>
+        <button class="copy-btn" onclick="copyVer('m16')"><i class="ti ti-copy"></i> Copiar mensaje</button>
       </div>
     </div>
 
@@ -501,10 +514,10 @@ body{font-family:'Arial',sans-serif;background:#f5f5f0;color:#1a2e1a;padding:1.5
     <div class="tab-panel" id="t17">
       <div class="tip"><i class="ti ti-bulb"></i><b>INTERÉS + DESEO</b> — Ficha completa del proyecto con todos los atributos y beneficios de Santa Lucía. Ideal para enviar cuando preguntan "¿de qué trata el proyecto?"</div>
       <div class="aida-bar"><span class="aida-tag aida-I">INTERÉS</span><span class="aida-tag aida-D">DESEO</span></div>
-      <div class="msg-card">
-        <div class="msg-hdr"><div class="msg-num">16</div><div class="msg-meta"><div class="msg-name">Ficha completa — atributos y beneficios del proyecto</div><div class="msg-when">Cuando el prospecto pregunta "¿cómo es el proyecto?" o pide más información</div></div><span class="pill pill-blue">Ficha proyecto</span></div>
-        <div class="bubble"><p id="m17"></p></div>
-        <button class="copy-btn" onclick="copyMsg('m17')"><i class="ti ti-copy"></i> Copiar mensaje</button>
+      <div class="msg-card" id="card-m17">
+        <div class="msg-hdr"><div class="msg-num">2</div><div class="msg-meta"><div class="msg-name">Ficha completa — atributos y beneficios del proyecto</div><div class="msg-when">Cuando el prospecto pregunta "¿cómo es el proyecto?" o pide más información</div></div><span class="pill pill-blue">Ficha proyecto</span></div>
+        <div class="ver-toggle"><button class="ver-btn active" data-ver="short" onclick="toggleVer(this,'m17')">📱 Versión corta</button><button class="ver-btn" data-ver="long" onclick="toggleVer(this,'m17')">📝 Versión completa</button></div><div class="bubble"><p class="ver-short" id="m17_s"></p><p class="ver-long" id="m17_l"></p></div>
+        <button class="copy-btn" onclick="copyVer('m17')"><i class="ti ti-copy"></i> Copiar mensaje</button>
       </div>
     </div>
 
@@ -750,87 +763,189 @@ function renderAll(){
   var loteCompleto=lote+' ('+etapaLabel+', '+m2+' m², '+ub+')';
 
   // M1
-  set('m1','¡Hola *'+cliente+'*! 👋🌿\nSoy *'+asesor+'* del equipo de *Residencial Santa Lucía* — *Portada Blanca Constructora & Inmobiliaria*.\n\nVi que te interesaste en nuestro proyecto en *Ferreñafe* — y creo que cuando conozcas todos los detalles, te va a encantar. 🏡✨\n\nTe cuento lo más importante 👇\n\n🎁 *El Estado te regala S/ 47,850* a través del *Bono Familiar Habitacional* — y nosotros te ayudamos a gestionarlo *sin que tengas que hacer nada extra*.\n\n_Eso significa que tu casa puede costar mucho menos de lo que imaginas._ 💛\n\nEn Portada Blanca trabajamos con *transparencia total* y *financiamiento 100% directo*, sin banco. 🔐\n\n¿Te cuento cómo funciona? 😊');
+  setV('m1',
+    '¡Hola *'+cliente+'*! 👋 Soy *'+asesor+'* de *Residencial Santa Lucía*.\n\n🎁 *El Estado te da S/ 47,850* — nosotros te ayudamos a gestionarlo. ¿Te cuento cómo? 😊',
+    '¡Hola *'+cliente+'*! 👋🌿\nSoy *'+asesor+'* del equipo de *Residencial Santa Lucía* — *Portada Blanca Constructora & Inmobiliaria*.\n\nVi que te interesaste en nuestro proyecto en *Ferreñafe* — y creo que cuando conozcas todos los detalles, te va a encantar. 🏡✨\n\n🎁 *El Estado te regala S/ 47,850* a través del *Bono Familiar Habitacional* — y nosotros te ayudamos a gestionarlo *sin que tengas que hacer nada extra*.\n\n_Eso significa que tu casa puede costar mucho menos de lo que imaginas._ 💛\n\nEn Portada Blanca trabajamos con *transparencia total* y *financiamiento 100% directo*, sin banco. 🔐\n\n¿Te cuento cómo funciona? 😊'
+  );
 
   // M2
-  set('m2','*'+cliente+'*, déjame explicarte el *Bono Familiar Habitacional* porque es clave para entender por qué esta es una oportunidad única 🎁👇\n\n*¿Qué es el BFH?*\nEs un subsidio del Estado peruano de *S/ 47,850* para familias que quieren su primera vivienda. _No es un préstamo — es dinero que no se devuelve._ 🏛️✅\n\n*¿Quién lo gestiona?*\nNosotros, en Portada Blanca. *Tú no tienes que ir a ninguna entidad ni hacer trámites por tu cuenta.* 🙌\n\n*¿Cuáles son los requisitos básicos?*\n✅ No tener vivienda propia\n✅ Ingresos familiares hasta S/ 3,500 mensuales\n✅ No haber recibido bono habitacional antes\n\nAdemás, *'+PN+'* cuenta con:\n📄 Partida Registral inscrita en Sunarp\n🏗️ Habilitación Urbana aprobada\n📋 Licencia de construcción vigente\n✅ Proyecto inscrito ante el Fondo MiVivienda\n\n_¿Cumples los requisitos? Si no estás seguro/a, podemos revisarlo juntos._ 💬');
+  setV('m2',
+    '*'+cliente+'*, el *Bono Familiar Habitacional* es *S/ 47,850 del Estado que no se devuelve*. 🎁\n\nRequisitos básicos: sin vivienda propia · ingresos hasta S/ 3,715 · nunca haber recibido bono.\n\nNosotros gestionamos todo. ¿Cumples? ¿Verificamos? 💬',
+    '*'+cliente+'*, déjame explicarte el *Bono Familiar Habitacional* — es clave para entender por qué esta es una oportunidad única. 🎁👇\n\n*¿Qué es el BFH?*\nEs un subsidio del Estado peruano de *S/ 47,850* para familias que quieren su primera vivienda. _No es un préstamo — es dinero que no se devuelve._ 🏛️✅\n\n*¿Quién lo gestiona?*\nNosotros, en Portada Blanca. *Tú no tienes que ir a ninguna entidad ni hacer trámites.* 🙌\n\n*Requisitos básicos:*\n✅ No tener vivienda propia\n✅ Ingresos familiares hasta S/ 3,715 mensuales\n✅ No haber recibido bono habitacional antes\n\n*'+PN+'* cuenta con:\n📄 Partida Registral en Sunarp · 🏗️ Habilitación Urbana aprobada · ✅ Expediente en proceso de revisión ante el Fondo MiVivienda\n\n_¿Cumples los requisitos? Si no estás seguro/a, lo revisamos juntos._ 💬'
+  );
 
   // M3
-  set('m3','*'+cliente+'*, imagínate tener *tu propia casa en '+PN+'* pagando cómodamente mes a mes... 🌟🏡\n\nCon el *Bono de S/ 47,850* que te da el Estado, los números son *increíbles*. Mira 👇\n\n📍 *Proyecto:* '+PN+'\n🏘️ *Etapa:* '+etapaLabel+'\n📌 *'+loteCompleto+'*\n\n💰 *Precio del lote:* S/ '+fmt(precio)+'\n🎁 *Bono Familiar Habitacional:* − S/ '+fmt(BONO)+'\n─────────────────────\n✅ *Precio que tú pagas:* S/ '+fmt(precioBono)+'\n\n📋 *Inicial mínima:* S/ '+fmt(INI_E)+'\n   _(en hasta '+MAX_C+' cuotas de S/ '+fmtDec(INI_CUOTA_E)+' c/u — sin intereses)_\n💵 *Saldo a financiar:* S/ '+fmt(saldo)+'\n📆 *Cuota mensual:* *S/ '+fmtDec(cuota)+'*\n⏳ *Plazo:* '+plazo+' meses\n💯 *Intereses: CERO*\n\n_Pagas exactamente el saldo dividido entre '+plazo+' meses, sin un sol de interés extra._ 🙌\n\n¿Ajustamos el plazo para encontrar la cuota ideal? 💬');
+  setV('m3',
+    '*'+cliente+'*, con el *Bono de S/ '+fmt(BONO)+'* tus números reales son 👇\n\n📌 *'+loteCompleto+'*\n💰 Precio: S/ '+fmt(precio)+' → *Pagas: S/ '+fmt(precioBono)+'*\n📋 Inicial: S/ '+fmt(INI_E)+' (hasta '+MAX_C+' cuotas)\n📆 Cuota: *S/ '+fmtDec(cuota)+' / mes x '+plazo+' meses*\n💯 *Sin intereses*',
+    '*'+cliente+'*, imagínate tener *tu propia casa en '+PN+'* pagando cómodamente mes a mes... 🌟🏡\n\nCon el *Bono de S/ 47,850* del Estado, los números son *increíbles*. Mira 👇\n\n📍 *Proyecto:* '+PN+'\n🏘️ *Etapa:* '+etapaLabel+'\n📌 *'+loteCompleto+'*\n\n💰 *Precio del lote:* S/ '+fmt(precio)+'\n🎁 *Bono Familiar Habitacional:* − S/ '+fmt(BONO)+'\n─────────────────────\n✅ *Precio que tú pagas:* S/ '+fmt(precioBono)+'\n\n📋 *Inicial mínima:* S/ '+fmt(INI_E)+'\n   _(en hasta '+MAX_C+' cuotas de S/ '+fmtDec(INI_CUOTA_E)+' c/u — sin intereses)_\n💵 *Saldo a financiar:* S/ '+fmt(saldo)+'\n📆 *Cuota mensual:* *S/ '+fmtDec(cuota)+'*\n⏳ *Plazo:* '+plazo+' meses · 💯 *Intereses: CERO*\n\n_Pagas exactamente el saldo ÷ '+plazo+' meses, sin un sol de interés extra._ 🙌\n\n¿Ajustamos el plazo para encontrar la cuota ideal? 💬'
+  );
 
   // M4
-  set('m4','*'+cliente+'*, hay algo que ninguna foto puede reemplazar... 👀✨\n\n_¡Ver la casa modelo con tus propios ojos!_ 🏡🌿\n\nCuando estás en *'+PN+'* — caminas los espacios, sientes la calidad de la construcción, respiras la tranquilidad de Ferreñafe — la decisión se vuelve muy fácil. 💛\n\nTe propongo esto 👇\nCoordinamos una *visita guiada*, sin ningún compromiso de tu parte. Si puedes venir con tu pareja o alguien de confianza, ¡mucho mejor! 👨‍👩‍👧❤️\n\n🚗 *Y no te preocupes por el traslado:* tenemos movilidad propia para recogerte sin ningún costo.\n\n¿Qué día te viene mejor esta semana o la próxima? 📅');
+  setV('m4',
+    '*'+cliente+'*, ¿cuándo te viene bien visitar *'+PN+'*? 🏡\nTenemos movilidad para recogerte sin costo. 🚗\nSin compromiso — solo ven y conoce. 😊',
+    '*'+cliente+'*, hay algo que ninguna foto puede reemplazar: _¡ver la casa modelo con tus propios ojos!_ 🏡🌿\n\nCuando estás ahí — caminas los espacios, sientes la calidad de la construcción, respiras la tranquilidad de Ferreñafe — la decisión se vuelve fácil. 💛\n\n🚗 *No te preocupes por el traslado:* tenemos movilidad propia para recogerte sin ningún costo. Ven con tu pareja o alguien de confianza — estas decisiones se toman mejor en familia. 👨‍👩‍👧❤️\n\n¿Qué día te viene mejor esta semana o la próxima? 📅'
+  );
 
-  // M5A
-  set('m5a','¡Hola *'+cliente+'*! 👋😊\n\nTe escribo para *confirmar* nuestra visita de mañana a *'+PN+'*. 🏡🌿\n\nRecuerda que contamos con movilidad para recogerte. 🚗 ¿Confirmamos el punto de encuentro y la hora?\n\nSi necesitas reagendar, avísame con tiempo y lo coordinamos sin problema. 🙏\n\n_¡Mañana te vas a llevar una muy grata sorpresa!_ 🌟✨');
+  // M5PRE — Urgencia motivacional
+  setV('m5pre',
+    '*'+cliente+'*, ¡bien por dar este paso! 👏🏡\nLos cupos con *Bono de S/ 47,850* son limitados — tu visita te pone en ventaja. ⚡\nEstaré ahí para ayudarte a encontrar la mejor opción. _¡Nos vemos pronto!_ 🚗',
+    '*'+cliente+'*, que hayas decidido visitar el proyecto dice mucho de ti — no cualquiera da ese paso. 💛🏡\n\nLas familias que visitan son las que *realmente quieren avanzar* y cumplir el sueño de su casa propia. ⭐\n\n⚠️ Los cupos con *Bono de S/ 47,850* son limitados y se van cerrando semana a semana — *tu visita te pone en ventaja* frente a quienes aún lo piensan.\n\nEstaré ahí para mostrarte todo y ayudarte a encontrar la opción *que más se ajuste a lo que buscas*. 💬\n\n_¡Nos vemos pronto!_ 🚗✨'
+  );
 
-  // M5B
-  set('m5b','¡*Buenos días '+cliente+'*! ☀️🌿\n\n*¡Hoy es el gran día!* — en unas horas conocerás *'+PN+'* en persona. 🏡🎉\n\nEstaré puntual para recibirte. 😊 Cualquier cosa antes de llegar, escríbeme. 📲\n\n_¡Nos vemos pronto!_ 🚗💨');
+  // M5A — Confirmación día anterior
+  setV('m5a',
+    '¡Hola *'+cliente+'*! 👋 Confirmo nuestra visita de mañana a *'+PN+'*. 🏡\n🚗 Coordino el recojo. ¿Me confirmas hora y punto de encuentro? _¡Mañana te va a encantar!_ 🌟',
+    '¡Hola *'+cliente+'*! 👋😊\n\nTe escribo para *confirmar* nuestra visita de mañana a *'+PN+'*. 🏡🌿\n\nContamos con movilidad para recogerte. 🚗 ¿Confirmamos el punto de encuentro y la hora?\n\nSi necesitas reagendar, avísame con tiempo y lo coordinamos. 🙏\n\n_¡Mañana te vas a llevar una muy grata sorpresa!_ 🌟✨'
+  );
+
+  // M5B — Recordatorio día visita
+  setV('m5b',
+    '¡Buenos días *'+cliente+'*! ☀️ *¡Hoy conoces '+PN+'!* 🏡\nEstoy listo/a para recibirte. Escríbeme si necesitas algo. _¡Nos vemos pronto!_ 🚗💨',
+    '¡*Buenos días '+cliente+'*! ☀️🌿\n\n*¡Hoy es el gran día!* — en unas horas conocerás *'+PN+'* en persona. 🏡🎉\n\nEstaré puntual para recibirte. 😊 Cualquier cosa antes de llegar, escríbeme. 📲\n\n_¡Nos vemos pronto!_ 🚗💨'
+  );
 
   // M6
-  set('m6','*'+cliente+'*, espero que hayas llegado bien a casa. 😊🏠\n\nFue un gusto mostrarte *'+PN+'* hoy. Me alegra que hayas podido ver la *casa modelo* y el avance real del proyecto. 🏡✨\n\n¿Qué fue lo que *más te gustó*? 🤩 Y si quedó alguna duda, aquí estoy. 🙋\n\nRecuerda: *'+loteCompleto+'* sigue disponible. Con el *Bono de S/ '+fmt(BONO)+'* tu precio real es *S/ '+fmt(precioBono)+'* y cuota de solo *S/ '+fmtDec(cuota)+'* al mes. 💛\n\n¿Hablamos para dar el siguiente paso? 💬🔑');
+  setV('m6',
+    '*'+cliente+'*, ¿qué fue lo que más te gustó? 🤩\nRecuerda: *'+lote+'* disponible, precio real *S/ '+fmt(precioBono)+'* y cuota *S/ '+fmtDec(cuota)+'/mes*. ¿Hablamos? 💬🔑',
+    '*'+cliente+'*, espero que hayas llegado bien a casa. 😊🏠\n\nFue un gusto mostrarte *'+PN+'* hoy. Me alegra que hayas podido ver la *casa modelo* y el avance real del proyecto. 🏡✨\n\n¿Qué fue lo que *más te gustó*? 🤩 Y si quedó alguna duda, aquí estoy. 🙋\n\nRecuerda: *'+loteCompleto+'* sigue disponible. Con el *Bono de S/ '+fmt(BONO)+'* tu precio real es *S/ '+fmt(precioBono)+'* y cuota de solo *S/ '+fmtDec(cuota)+'* al mes. 💛\n\n¿Hablamos para dar el siguiente paso? 💬🔑'
+  );
 
   // M7
-  set('m7','*'+cliente+'*, gracias por tomarte el tiempo de la videollamada hoy. 🙏📱\n\nFue genial mostrarte *'+PN+'* en vivo. 🏡🌿 Sé que hay cosas que se ven *mejor en persona* — por eso te renuevo la invitación. 🚗 Tenemos movilidad para recogerte sin costo.\n\n¿Quedó alguna duda que pueda resolver ahora? 🤔💬\n\n_Recuerda: '+loteCompleto+' con Bono de S/ '+fmt(BONO)+' te está esperando._ 🔑🏡');
+  setV('m7',
+    '*'+cliente+'*, gracias por la videollamada. 🙏 ¿Quedó alguna duda? 💬\n_Recuerda: el '+lote+' con Bono de S/ '+fmt(BONO)+' te está esperando._ 🔑 ¿Coordinamos la visita? 🚗',
+    '*'+cliente+'*, gracias por tomarte el tiempo de la videollamada hoy. 🙏📱\n\nFue genial mostrarte *'+PN+'* en vivo. 🏡🌿 Sé que hay cosas que se ven *mejor en persona* — por eso te renuevo la invitación. 🚗 Tenemos movilidad sin costo.\n\n¿Quedó alguna duda que pueda resolver ahora? 🤔💬\n\n_Recuerda: '+loteCompleto+' con Bono de S/ '+fmt(BONO)+' te está esperando._ 🔑🏡'
+  );
 
-  // M8A — Precio
-  set('m8a','*'+cliente+'*, entiendo perfectamente — y quiero mostrarte los números reales antes de cualquier decisión. 🤝\n\nMira cómo funciona el *Bono Familiar Habitacional* 👇\n\n💰 Precio del lote *'+lote+'* ('+etapaLabel+'): S/ '+fmt(precio)+'\n🎁 *Bono que te da el Estado: − S/ '+fmt(BONO)+'\n─────────────────────\n✅ *Lo que realmente pagas tú: S/ '+fmt(precioBono)+'*\n\n_Y ese saldo lo pagas en '+plazo+' meses, sin ningún interés, a S/ '+fmtDec(cuota)+' al mes._ 📆\n\n¿Te parece caro ahora? 😊 Este es uno de los proyectos *más accesibles del norte del Perú* precisamente por el bono del Estado. 💛\n\n¿Conversamos? 💬');
+  // M8A
+  setV('m8a',
+    '*'+cliente+'*, con el *Bono de S/ '+fmt(BONO)+' del Estado*, tú pagas *S/ '+fmt(precioBono)+'* a solo *S/ '+fmtDec(cuota)+'/mes*, sin intereses. 💛 ¿Te parece caro ahora? 😊',
+    '*'+cliente+'*, entiendo — y quiero mostrarte los números reales 👇\n\n💰 Precio: S/ '+fmt(precio)+'\n🎁 *Bono Estado: − S/ '+fmt(BONO)+'\n✅ *Pagas tú: S/ '+fmt(precioBono)+'*\n\nEn '+plazo+' meses sin intereses = *S/ '+fmtDec(cuota)+'/mes*. 📆\n\nEste es uno de los proyectos *más accesibles del norte* gracias al bono. 💛\n\n¿Conversamos? 💬'
+  );
 
-  // M8B — Cuota
-  var plazoRows='';
-  cfg.plazos.forEach(function(pl){plazoRows+='📆 *'+pl+' meses* → S/ '+fmtDec(saldo/pl)+' al mes\n';});
-  set('m8b','*'+cliente+'*, esa es la mejor parte — la cuota *se ajusta al plazo que tú elijas*. 😊✅\n\n_Escenarios para *'+loteCompleto+'* (precio con bono: S/ '+fmt(precioBono)+')_ 👇\n\n'+plazoRows+'\n🌟 *Y todo sin intereses* — pagas exactamente el saldo dividido entre los meses. Sin un sol extra. 💯\n\n¿Con cuál te sentirías más cómodo/a? 💬');
 
   // M8C — Ubicación
-  set('m8c','*'+cliente+'*, te entiendo — y esa duda la tienen muchos al principio. 😊\n\nPero déjame contarte por qué *Ferreñafe* es una gran decisión 👇\n\n🌿 *Ferreñafe* está a *solo 18 km de Chiclayo* — unos 20 minutos en auto. No es campo lejano — es una ciudad con todos los servicios: bancos, colegios, centros de salud, mercados. 🏙️\n\n📈 *La demanda de vivienda en Ferreñafe crece año a año* porque cada vez más familias buscan salir del ruido de Chiclayo sin alejarse. Tu inversión se *valoriza con el tiempo*.\n\n🏡 Y dentro de *'+PN+'* tienes todo lo que necesitas: servicios completos, vías pavimentadas y un entorno familiar tranquilo.\n\n_La mejor forma de comprobarlo es visitando el proyecto._ 🚗✨ ¿Coordinamos? 📅');
 
   // M8D — Documentos
-  set('m8d','*'+cliente+'*, tienes toda la razón en preguntarlo — y me alegra que lo hagas antes de decidir. 🤝\n\nEn *'+PN+'* la documentación está *100% en orden y verificable* 👇\n\n📄 Partida Registral inscrita en *Sunarp*\n🏗️ Habilitación Urbana aprobada\n📋 Licencia de construcción vigente\n✅ *Proyecto inscrito ante el Fondo MiVivienda*\n\nSi el proyecto no tuviera todo en regla, *el Fondo MiVivienda no lo aprobaría* — y el bono no existiría. Ese es el mejor aval. 🔐\n\n_¿Quieres que te comparta los documentos para revisarlos con calma?_ 📲');
 
   // M8E — Familia
-  set('m8e','*'+cliente+'*, eso habla muy bien de ti — *las decisiones importantes se toman mejor en familia*. 👨‍👩‍👧❤️\n\nTe propongo algo 👇\nEn lugar de explicarle todo a tu pareja de segunda mano, ¿por qué no los invito a *conocer el proyecto juntos*?\n\nVemos el *'+loteCompleto+'*, les explico el *Bono de S/ '+fmt(BONO)+'*, los números reales y la cuota sin intereses — y deciden con *toda la información sobre la mesa*. Sin ningún compromiso. 😊\n\n🚗 Tenemos movilidad para recogerlos sin costo.\n\n¿Qué día podrían venir? 📅');
 
   // M8F — Timing
-  set('m8f','*'+cliente+'*, lo entiendo — y no quiero presionarte. Pero sí quiero ser *honesto/a contigo* antes de que tomes esa decisión. 🤝\n\n⚠️ *El Bono Familiar Habitacional tiene cupos limitados.* Cuando se acaban los cupos asignados al proyecto, ya no se puede acceder al bono — y el precio sube en *S/ 47,850*.\n\n_Esperar "unos meses más" puede significar perder ese subsidio para siempre._ 😟💸\n\nNo te digo que decidas hoy. Te digo que *vale la pena analizar juntos* si el "más adelante" tiene ese costo real. 💡\n\n¿Qué es lo que haría que este sea el *momento correcto*? Cuéntame. 💬');
 
   // M8G — Financiamiento
-  set('m8g','*¡'+cliente+', esta es exactamente la situación para la que fue diseñado nuestro proyecto!* 🙌🎯\n\nEn *'+PN+'* el financiamiento es *100% directo con Portada Blanca* — no necesitas ir a ningún banco, *no revisamos Infocorp ni centrales de riesgo*. 🚫🏦\n\nSi puedes pagar *S/ '+fmtDec(cuota)+' al mes*, puedes tener tu casa en *'+PN+'*. Así de sencillo. ✅\n\n✅ Sin banco · ✅ Sin historial crediticio · ✅ Sin trámites\n✅ *Sin intereses* · 🎁 *Más el Bono de S/ '+fmt(BONO)+'*\n\n¿Quieres que conversemos los detalles? 😊💬');
 
   // M8H — Bono real?
-  set('m8h','*'+cliente+'*, ¡esa es una excelente pregunta y me alegra que la hagas! 👏\n\n*El Bono Familiar Habitacional es 100% real.* Es un programa del *Estado peruano* a través del *Fondo MiVivienda* — existe desde hace más de 20 años y ha beneficiado a miles de familias. 🏛️✅\n\n*¿Cómo funciona con nosotros?* 👇\n1️⃣ Revisamos si calificas (sin costo)\n2️⃣ Gestionamos el trámite completo por ti\n3️⃣ El bono se aplica directamente al precio\n4️⃣ *Tú no tocas ese dinero — va del Estado al proyecto*\n\n_No hay letra pequeña. No hay trampa. El bono es el bono._ 🔐💛\n\nAdemás, para que *'+PN+'* tenga acceso al bono, el proyecto está *inscrito y aprobado por el Fondo MiVivienda*. 📋\n\n¿Revisamos juntos si calificas? 😊💬');
 
-  // M8I — Objeción precio con bono
-  set('m8i','*'+cliente+'*, entiendo que incluso con el bono quieras asegurarte de que es la mejor decisión. 🤝\n\nHagamos el ejercicio completo 👇\n\n💰 Lo que realmente pagas: *S/ '+fmt(precioBono)+'*\n📆 En *'+plazo+' meses* sin intereses = *S/ '+fmtDec(cuota)+' al mes*\n🏡 A cambio de: *una casa propia, tuya, en '+PN+'*\n\n_¿Qué alternativa tienes por S/ '+fmtDec(cuota)+' al mes que te dé eso mismo?_ 🤔\n\nAlquilar en Chiclayo o Ferreñafe cuesta *más que esa cuota* — y al final del alquiler no tienes nada. Con nosotros, al final del plazo *la casa es completamente tuya*. 💛🏡\n\n¿Buscamos el plazo que deje la cuota más cómoda para ti? 💬');
 
   // M9 — Reactivación
-  set('m9','¡Hola *'+cliente+'*! ¿Cómo estás? 😊👋\n\nHace unos días hablamos sobre *'+PN+'* y el *'+loteCompleto+'* — quería saber cómo ibas con la decisión. 🏡\n\n⚠️ *Los cupos con Bono Familiar Habitacional (S/ 47,850) son limitados.* Cuando se asignen todos los cupos, el precio sube — y ya no hay forma de recuperar ese subsidio. 😟\n\n_Es una de esas oportunidades que, cuando se va, no vuelve._ 🙏\n\n¿Qué fue lo que te frenó? Cuéntame — si es el precio, la cuota, la ubicación o necesitas más tiempo, *estoy aquí para ayudarte*. 💬🤝');
 
   // M10 — Prueba social
-  set('m10','*'+cliente+'*, quiero mostrarte algo que *habla por sí solo* 👇\n\n📸 _[Adjuntar foto del voucher de depósito de venta real en '+PN+']_\n\nEste es el *voucher real* de un cliente que acaba de asegurar su unidad en *'+PN+'* esta semana. *No es publicidad — es una venta real.* ✅🏡\n\nCada semana se van cerrando unidades con Bono — los cupos son *limitados*. Los que esperan se encuentran con que su unidad *ya no está disponible con el mismo precio*. 😟📈\n\n⚠️ El *'+loteCompleto+'* con *Bono de S/ '+fmt(BONO)+'* todavía está disponible. ¿Lo aseguramos hoy? 🔑🎉');
 
   // M11 — Pendiente depósito
-  set('m11','¡Hola *'+cliente+'*! 😊🌿\n\nTe escribo porque quedamos en coordinar el depósito del *'+loteCompleto+'* en *'+PN+'*. 🏡💬\n\nRecuerda que con *S/ 1,500 de separación* la unidad queda reservada *a tu nombre* y con el *Bono asegurado*. 🔐 Después coordinas la inicial (*S/ '+fmt(INI_E)+'* en hasta '+MAX_C+' cuotas de S/ '+fmtDec(INI_CUOTA_E)+' c/u) y el contrato. 📝\n\nSi algo se complicó, dímelo — *buscamos la forma de que esto funcione para ti*. 🤝\n\nAquí los datos 👇\n\n'+cuentas+'\n\n¿Cómo vas? 🙏');
 
-  // M12 — Cierre urgencia
-  set('m12','*'+cliente+'*, quiero contarte algo *antes de que sea tarde*. ⚠️🏃\n\nLos cupos con *Bono Familiar Habitacional* para *'+PN+'* se están terminando. 🎁😟 Cuando se agoten, el precio sube en *S/ 47,850* — sin vuelta atrás.\n\nEl *'+loteCompleto+'* todavía está disponible con el bono — pero *no puedo garantizarlo por mucho tiempo más*. 🔑\n\n_¿Qué necesitas para tomar la decisión hoy?_ Dime qué te frena y lo resolvemos ahora. 💬\n\nCon *S/ 1,500 de separación* aseguramos tu unidad y tu bono mientras coordinamos todo. ✅');
 
-  // M14 — Separación
-  set('m14','*'+cliente+'*, ¡llegó el momento de hacer tuya esa casa! 🔑🎉🏡\n\nPuedes asegurar el *'+loteCompleto+'* en *'+PN+'* — *incluyendo el Bono de S/ '+fmt(BONO)+'* — con *solo S/ 1,500 de separación*. ✅\n\n*El proceso es muy sencillo* 👇\n\n1️⃣ Depositas *S/ 1,500* de separación\n2️⃣ Pagas la inicial de *S/ '+fmt(INI_E)+'*\n   _(en hasta '+MAX_C+' cuotas de S/ '+fmtDec(INI_CUOTA_E)+' c/u — sin intereses)_\n3️⃣ Firmamos el contrato\n4️⃣ *¡La casa es tuya!* 🏡🎊 Cuota: *S/ '+fmtDec(cuota)+'* sin intereses x '+plazo+' meses\n\nDeposita en cualquiera de estas cuentas 👇\n\n'+cuentas+'\n\n_Envíame el comprobante y yo me encargo de todo._ ¿Lo hacemos *ahora*? 💪😊');
 
-  // M15A
-  set('m15a','*¡'+cliente+', recibimos tu depósito!* 🎉🏡🎊\n\nQueda *confirmada* la separación del *'+loteCompleto+'* en *'+PN+'* — ¡incluyendo tu *Bono de S/ '+fmt(BONO)+'*! 🎁🔐\n\n_¡Felicitaciones por esta gran decisión!_ 🙌💛\n\nEn un momento te escribo con los datos que necesitamos para preparar el contrato. 📋');
 
-  // M15B
-  set('m15b','*'+cliente+'*, para preparar tu contrato necesitamos los siguientes datos 📋👇\n\nPor favor envíame:\n\n1️⃣ *DNI* del titular\n2️⃣ *Correo electrónico*\n3️⃣ *Número de celular*\n\nCoordinamos la firma en la *Notaría Rivas*, a *media cuadra de nuestra oficina*. 📍🏢\n\n📅 *Fecha tentativa de firma:* '+fechaFirma+' _(2 días hábiles)_\n💡 *Costo de firma notarial: S/ 40* (se paga en la notaría el día de la firma)\n\n¿Puedes enviarme los datos *hoy*? 😊🙏');
+  // M8B
+  var plazoRows='';
+  cfg.plazos.forEach(function(pl){plazoRows+='📆 *'+pl+' meses* → S/ '+fmtDec(saldo/pl)+'/mes\n';});
+  setV('m8b',
+    '*'+cliente+'*, la cuota se ajusta al plazo 👇\n'+plazoRows+'\n💯 *Sin intereses.* ¿Con cuál te sientes cómodo/a? 💬',
+    '*'+cliente+'*, esa es la mejor parte — la cuota *se ajusta al plazo que tú elijas*. 😊✅\n\n_Escenarios para el precio con bono (S/ '+fmt(precioBono)+')_ 👇\n\n'+plazoRows+'\n🌟 *Sin intereses* — pagas exactamente el saldo dividido entre los meses. 💯\n\n¿Con cuál te sentirías más cómodo/a? 💬'
+  );
+  setV('m8c',
+    '*'+cliente+'*, *Residencial Santa Lucía* está a *5 min del centro de Ferreñafe* y a *15 min de Chiclayo*. 📍 La zona crece y tu inversión se valoriza. ¿Coordinamos la visita? 🚗',
+    '*'+cliente+'*, te entiendo — y esa duda es muy válida. 😊\n\n*Residencial Santa Lucía* está a *5 minutos del centro de Ferreñafe* y a *15 minutos de Chiclayo* 📍\nhttps://maps.app.goo.gl/j1L43kF2dC4Kt1hR9\n\nNo es campo lejano — una ciudad completa con todos los servicios: bancos, colegios, salud, mercados. 🏙️📈\n\nY la demanda de vivienda crece cada año, lo que significa que tu inversión se valoriza con el tiempo. 💹\n\n_La mejor forma de comprobarlo es visitando el proyecto._ 🚗✨ ¿Coordinamos? 📅'
+  );
+  setV('m8d',
+    '*'+cliente+'*, todo verificable en *Sunarp*. 🔍 Además, el expediente ya está en proceso de revisión ante el *Fondo MiVivienda* — eso garantiza que todos los documentos están en orden. 🔐',
+    '*'+cliente+'*, tienes toda la razón en preguntarlo. 🤝\n\nEn *'+PN+'* la documentación está *100% en orden* 👇\n\n📄 Partida Registral en Sunarp · 🏗️ Habilitación Urbana · 📋 Licencia de construcción · ✅ Expediente en revisión ante el FMV\n\nEl hecho de que el expediente esté en revisión ante el *Fondo MiVivienda* confirma que toda la documentación está en orden. 🔐\n\n_¿Quieres que te comparta los documentos?_ 📲'
+  );
+  setV('m8e',
+    '*'+cliente+'*, ¡perfecto! Te propongo que vengan juntos a ver el proyecto — así decides con *toda la información* y acompañado. 🚗 ¿Qué día les viene bien? 📅',
+    '*'+cliente+'*, eso habla muy bien de ti — *las decisiones importantes se toman mejor en familia*. 👨‍👩‍👧❤️\n\nTe propongo que en lugar de explicarle todo de segunda mano, los invite a *conocer el proyecto juntos*. Vemos el *'+loteCompleto+'*, les explico el Bono y la cuota sin intereses — deciden con *toda la información*. Sin compromiso. 😊\n\n🚗 Tenemos movilidad para recogerlos sin costo. ¿Qué día podrían venir? 📅'
+  );
+  setV('m8f',
+    '*'+cliente+'*, ⚠️ Los cupos con *Bono de S/ 47,850* son limitados. Esperar puede significar *perder el subsidio*. ¿Lo analizamos juntos? 💬',
+    '*'+cliente+'*, lo entiendo — no quiero presionarte. Pero sí quiero ser honesto/a antes de que tomes esa decisión. 🤝\n\n⚠️ *El Bono Familiar Habitacional tiene cupos limitados.* Cuando se acaban, el precio sube en *S/ 47,850* — sin vuelta atrás.\n\n_Esperar puede significar perder ese subsidio para siempre._ 😟💸\n\n¿Qué es lo que haría que este sea el *momento correcto*? Cuéntame. 💬'
+  );
+  setV('m8g',
+    '*¡'+cliente+'*, en Portada Blanca el financiamiento es *directo con nosotros* — sin banco, sin Infocorp, sin rechazos!* 🚫🏦\nSi puedes pagar *S/ '+fmtDec(cuota)+'/mes*, puedes tener tu casa. ✅',
+    '*¡'+cliente+', esto fue diseñado para ti!* 🙌🎯\n\nEn *'+PN+'* el financiamiento es *100% directo con Portada Blanca* — no revisamos Infocorp, sin banco. 🚫🏦\n\nSi puedes pagar *S/ '+fmtDec(cuota)+' al mes*, puedes tener tu casa. ✅\n\n✅ Sin banco · Sin historial crediticio · Sin intereses · 🎁 *Más el Bono de S/ '+fmt(BONO)+'*\n\n¿Quieres que conversemos los detalles? 😊💬'
+  );
+  setV('m8h',
+    '*'+cliente+'*, *el BFH es 100% real* — programa del Estado desde hace 20+ años. 🏛️✅ Lo gestionamos todo. _Sin letra pequeña._ ¿Revisamos si calificas? 💬',
+    '*'+cliente+'*, ¡excelente pregunta! 👏\n\n*El Bono Familiar Habitacional es 100% real.* Programa del *Estado peruano* a través del *Fondo MiVivienda* — existe hace más de 20 años. 🏛️✅\n\n1️⃣ Revisamos si calificas (gratis) · 2️⃣ Gestionamos todo · 3️⃣ El bono va directo del Estado al proyecto.\n\n_No hay letra pequeña. No hay trampa._ 🔐💛\n\n¿Revisamos juntos si calificas? 😊💬'
+  );
+  setV('m8i',
+    '*'+cliente+'*, en '+plazo+' meses sin intereses = *S/ '+fmtDec(cuota)+'/mes*. Alquilar cuesta más y al final no tienes nada. Con nosotros, *la casa es tuya*. 💛 ¿Buscamos el plazo ideal? 💬',
+    '*'+cliente+'*, entiendo que quieras asegurarte. 🤝\n\n💰 Pagas: *S/ '+fmt(precioBono)+'* · en *'+plazo+' meses* sin intereses = *S/ '+fmtDec(cuota)+'/mes*\n🏡 A cambio de: *una casa propia, tuya*\n\nAlquilar en Chiclayo o Ferreñafe cuesta *más que esa cuota* — y al final del alquiler no tienes nada. Con nosotros, *la casa es completamente tuya*. 💛🏡\n\n¿Buscamos el plazo que deje la cuota más cómoda? 💬'
+  );
+  setV('m9',
+    '¡Hola *'+cliente+'*! 😊 ¿Cómo sigues con la decisión del *'+lote+'*?\n\n⚠️ Los cupos con *Bono de S/ 47,850* son limitados — cuando se acaben, se acaban. 🙏 ¿Qué te frenó? Cuéntame. 💬',
+    '¡Hola *'+cliente+'*! ¿Cómo estás? 😊👋\n\nHace unos días hablamos sobre *'+PN+'* y el *'+loteCompleto+'* — quería saber cómo ibas con la decisión. 🏡\n\n⚠️ *Los cupos con Bono (S/ 47,850) son limitados.* Cuando se asignen todos, el precio sube — y ya no hay forma de recuperar ese subsidio. 😟\n\n_Es una oportunidad que, cuando se va, no vuelve._ 🙏\n\n¿Qué fue lo que te frenó? *Estoy aquí para ayudarte.* 💬🤝'
+  );
+  setV('m10',
+    '*'+cliente+'*, mira esto 👇\n\n📸 _[Adjuntar voucher de depósito real]_\n\nVenta real de esta semana en *'+PN+'*. Los cupos con Bono se van cerrando. ¿El tuyo ya está asegurado? 🔑',
+    '*'+cliente+'*, quiero mostrarte algo que *habla por sí solo* 👇\n\n📸 _[Adjuntar foto del voucher de depósito de venta real en '+PN+']_\n\nVenta real de un cliente esta semana. *No es publicidad.* ✅🏡\n\nCada semana se cierran unidades con Bono — los cupos son *limitados*. 😟📈\n\n⚠️ El *'+loteCompleto+'* todavía está disponible. ¿Lo aseguramos hoy? 🔑🎉'
+  );
+  setV('m11',
+    '¡Hola *'+cliente+'*! 😊 Solo quería saber cómo vas con el depósito del *'+lote+'*.\n\nCon *S/ 1,500* la unidad queda asegurada + el Bono. 🔐 ¿Alguna consulta? 🙏',
+    '¡Hola *'+cliente+'*! 😊🌿\n\nTe escribo porque quedamos en coordinar el depósito del *'+loteCompleto+'*. 🏡\n\nCon *S/ 1,500 de separación* queda reservada a tu nombre con el *Bono asegurado*. 🔐 Después coordinas la inicial (*S/ '+fmt(INI_E)+'* en hasta '+MAX_C+' cuotas de S/ '+fmtDec(INI_CUOTA_E)+' c/u) y el contrato. 📝\n\nSi algo se complicó, dímelo. 🤝\n\n'+cuentas+'\n\n¿Cómo vas? 🙏'
+  );
+  setV('m12',
+    '*'+cliente+'*, ⚠️ Los cupos con Bono para *'+PN+'* se están terminando. El *'+lote+'* sigue disponible — pero no por mucho. Con *S/ 1,500* lo aseguramos ahora. ¿Lo hacemos? 💬',
+    '*'+cliente+'*, quiero contarte algo *antes de que sea tarde*. ⚠️🏃\n\nLos cupos con *Bono de S/ 47,850* para *'+PN+'* se están terminando. 🎁😟 Cuando se agoten, el precio sube *S/ 47,850* — sin vuelta atrás.\n\nEl *'+loteCompleto+'* todavía está disponible con el bono. 🔑\n\n_¿Qué necesitas para tomar la decisión hoy?_ 💬\n\nCon *S/ 1,500* aseguramos tu unidad y tu bono. ✅'
+  );
+  setV('m14',
+    '*'+cliente+'*, asegura el *'+lote+'* hoy con *S/ 1,500*. 🔑\n\n1️⃣ S/ 1,500 separación · 2️⃣ Inicial S/ '+fmt(INI_E)+' ('+MAX_C+' cuotas) · 3️⃣ Firma · 4️⃣ *¡La casa es tuya!* 🏡\n\n'+cuentas,
+    '*'+cliente+'*, ¡llegó el momento de hacer tuya esa casa! 🔑🎉🏡\n\nAsegura el *'+loteCompleto+'* — *incluyendo el Bono de S/ '+fmt(BONO)+'* — con *solo S/ 1,500 de separación*. ✅\n\n1️⃣ Depositas *S/ 1,500* · 2️⃣ Inicial *S/ '+fmt(INI_E)+'* _('+MAX_C+' cuotas de S/ '+fmtDec(INI_CUOTA_E)+' c/u)_ · 3️⃣ Firmamos · 4️⃣ *¡La casa es tuya!* 🏡🎊\nCuota: *S/ '+fmtDec(cuota)+'/mes* x '+plazo+' meses sin intereses\n\n'+cuentas+'\n\n_Envíame el comprobante y yo me encargo de todo._ ¿Lo hacemos *ahora*? 💪😊'
+  );
+  setV('m15a',
+    '*¡'+cliente+', recibimos tu depósito!* 🎉🏡 Separación del *'+lote+'* confirmada — *Bono de S/ '+fmt(BONO)+'* asegurado. 🎁🔐 _¡Felicitaciones!_ 🙌',
+    '*¡'+cliente+', recibimos tu depósito!* 🎉🏡🎊\n\nSeparación del *'+loteCompleto+'* confirmada — ¡incluyendo tu *Bono de S/ '+fmt(BONO)+'*! 🎁🔐\n\n_¡Felicitaciones por esta gran decisión!_ 🙌💛\n\nEn un momento te escribo con los datos para preparar el contrato. 📋'
+  );
+  setV('m15b',
+    '*'+cliente+'*, para el contrato necesito 📋\n\n1️⃣ *DNI* del titular\n2️⃣ *DNI* de quien figure como carga familiar\n3️⃣ *Correo electrónico*\n4️⃣ *Número de celular*\n\nFirma en *Notaría Santisteban Calderón*\n📍 Calle San Martín N° 316 — a *2 cuadras del centro de Ferreñafe* 🏢\n\n_Quedo a la espera de los documentos._ 🙏',
+    '*'+cliente+'*, para preparar tu contrato necesitamos 📋👇\n\n1️⃣ *DNI* del titular\n2️⃣ *DNI* de quien figure como carga familiar\n3️⃣ *Correo electrónico*\n4️⃣ *Número de celular*\n\nFirma en *Notaría Santisteban Calderón*\n📍 Calle San Martín N° 316 — a *2 cuadras del centro de Ferreñafe* 🏢\n\n📅 *Fecha tentativa:* '+fechaFirma+' _(2 días hábiles)_\n💡 *Costo: S/ 40* (se paga en notaría el día de la firma)\n\n_Quedo a la espera de los documentos._ 🙏'
+  );
+  setV('m16',
+    '*¡'+cliente+', bienvenido/a a la familia Portada Blanca!* 🎉🏡💛 El *'+lote+'* ya es tuyo. Soy *'+asesor+'*, tu contacto de siempre. 😊 _¡Gracias por elegir Portada Blanca!_ 💛',
+    '*¡'+cliente+', bienvenido/a a la familia Portada Blanca!* 🎉🏡💛\n\nEl *'+loteCompleto+'* ya es tuyo — ¡me alegra muchísimo! 🙌✨\n\nEstamos aquí en cada etapa hasta la entrega de tu casa. 💼🤝\n\nSoy *'+asesor+'* y seguiré siendo tu contacto. 😊📲\n\nY si conoces a alguien que busque su primera casa con el *Bono de S/ '+fmt(BONO)+'*, con gusto lo atiendo. 🤝\n\n_¡Gracias por elegir Portada Blanca!_ 💛🌟'
+  );
+  setV('m17',
+    '*Residencial Santa Lucía — Ferreñafe* 🌿🏡\n\n🏠 *Casa + Terreno*\n• 60 m² terreno · 27.75 m² construidos · 2 dormitorios\n• Sala · Comedor · Cocina · Baño · Lavandería · Área de ampliación\n• *Bases para 2 pisos* 🏗️\n\n🏘️ *Infraestructura (Lic. Habilitación aprobada)*\n🌳 Parques · 🌧️ Drenaje pluvial · 💧 Agua y desagüe · 🛣️ Pistas y veredas · ⚡ Luz\n\n🎁 *Bono S/ 47,850* — no se devuelve · Lo gestionamos nosotros\n💰 Desde S/ 3,000 inicial · Sin intereses · Sin banco\n\n📍 A *5 min del centro de Ferreñafe* y *15 min de Chiclayo*\nhttps://maps.app.goo.gl/j1L43kF2dC4Kt1hR9',
+    '*'+cliente+'*, te cuento todo sobre *Residencial Santa Lucía — Ferreñafe* 🌿🏡\n\n_Casas para familias que sueñan con su primera vivienda propia, con el apoyo del Estado._ 💛\n\n*📍 UBICACIÓN*\nA *5 minutos del centro de Ferreñafe* y a *15 minutos de Chiclayo*.\n📍 La ubicación exacta la puedes ver aquí:\nhttps://maps.app.goo.gl/j1L43kF2dC4Kt1hR9\n\n*🏠 TU CASA INCLUYE*\n🏗️ 60 m² de terreno\n🏠 27.75 m² construidos\n🛏️ 2 dormitorios\n🛋️ Sala + comedor\n🍳 Cocina\n🚿 Baño\n🧺 Área de lavandería\n📐 Área de ampliación\n🏗️ *Bases para 2 pisos* — ¡puedes crecer hacia arriba!\n\n*🏘️ INFRAESTRUCTURA DEL PROYECTO*\n_(Licencia de Habilitación aprobada)_ ✅\n🌳 Parques\n🌧️ Drenaje pluvial\n💧 Agua y desagüe\n🛣️ Pistas y veredas\n⚡ Luz\n\n*🎁 BONO FAMILIAR HABITACIONAL*\n✅ S/ 47,850 del Estado — _no se devuelve_\n✅ Lo gestionamos nosotros, sin trámites de tu parte\n✅ Expediente en proceso de revisión ante el FMV ⏳\n\n*💰 FINANCIAMIENTO*\n• Inicial desde S/ 3,000 (fraccionable)\n• Financiamiento *100% directo*, sin banco\n• *Sin intereses* — cuotas fijas accesibles\n• Sin Infocorp · Sin rechazos\n\n🚗 *Visita sin compromiso — contamos con movilidad para recogerte.*\n\n_"La puerta de ingreso a tu felicidad"_ — Portada Blanca 💛'
+  );
+}
 
-  // M16 — Felicitaciones
-  set('m16','*¡'+cliente+', bienvenido/a a la familia Portada Blanca!* 🎉🏡💛\n\nEs un honor que hayas confiado en nosotros. El *'+loteCompleto+'* en *'+PN+'* ya es tuyo — ¡y me alegra muchísimo! 🙌✨\n\nEn Portada Blanca el compromiso *no termina con la firma* — estamos aquí en cada etapa hasta la entrega de tu casa. 💼🤝\n\nEscríbeme cuando necesites algo. Soy *'+asesor+'* y seguiré siendo tu contacto. 😊📲\n\nY si conoces a alguien que busque su primera casa con el *Bono de S/ '+fmt(BONO)+'*, con gusto lo atiendo. 🤝\n\n_¡Gracias por elegir Portada Blanca!_ 💛🌟');
 
-  // M17 — Ficha
-  set('m17','*'+cliente+'*, te cuento todo sobre *Residencial Santa Lucía — Ferreñafe* 🌿🏡\n\n_Un proyecto pensado para familias que sueñan con su primera casa propia, con la mayor accesibilidad del mercado._ 💛\n\n*📍 UBICACIÓN*\nFerreñafe — a *18 km de Chiclayo* (~20 min). Ciudad completa: colegios, bancos, salud, mercados. 🏙️\n\n*🏘️ ETAPAS DISPONIBLES*\n• 1ª Etapa — lotes desde S/ 75,894 (60–65 m²) · Inicial S/ 3,000 · Hasta 48 meses\n• 2ª Etapa — lotes desde S/ 84,000 (60–72 m²) · Inicial S/ 4,050 · Hasta 60 meses\n\n*🎁 BONO FAMILIAR HABITACIONAL*\n✅ *S/ 47,850* del Estado — _no se devuelve_\n✅ Lo gestionamos nosotros, sin trámites de tu parte\n✅ Proyecto *inscrito en el Fondo MiVivienda*\n\n*🔐 SEGURIDAD JURÍDICA*\n📄 Partida Registral en Sunarp\n🏗️ Habilitación Urbana aprobada\n📋 Licencia de construcción vigente\n\n*💰 TU COTIZACIÓN ACTUAL*\n📌 *'+loteCompleto+'*\n💰 Precio: S/ '+fmt(precio)+' → con Bono: *S/ '+fmt(precioBono)+'*\n📋 Inicial mínima: *S/ '+fmt(INI_E)+'* (hasta '+MAX_C+' cuotas de S/ '+fmtDec(INI_CUOTA_E)+')\n📆 Cuota: *S/ '+fmtDec(cuota)+' / mes* x '+plazo+' meses\n💯 *Sin intereses*\n✅ Sin banco · Sin Infocorp · Sin rechazos\n\n🚗 *Visita sin compromiso — movilidad propia para recogerte.*\n\n_"La puerta de ingreso a tu felicidad"_ — Portada Blanca 💛');
+function toggleVer(btnEl, msgId){
+  var card=btnEl.closest('.msg-card');
+  var isShort=btnEl.dataset.ver==='short';
+  card.querySelectorAll('.ver-btn').forEach(function(b){b.classList.remove('active');});
+  btnEl.classList.add('active');
+  card.querySelector('.ver-short').style.display=isShort?'block':'none';
+  card.querySelector('.ver-long').style.display=isShort?'none':'block';
+}
+function copyVer(id){
+  var card=document.getElementById('card-'+id);
+  var active=card.querySelector('.ver-short').style.display!=='none'
+    ?card.querySelector('.ver-short p')
+    :card.querySelector('.ver-long p');
+  navigator.clipboard.writeText(active.textContent).then(function(){
+    var btns=card.querySelectorAll('.copy-btn');
+    btns.forEach(function(b){b.innerHTML='<i class="ti ti-check"></i> ¡Copiado!';});
+    setTimeout(function(){btns.forEach(function(b){b.innerHTML='<i class="ti ti-copy"></i> Copiar mensaje';});},2000);
+  });
 }
 
 function set(id,txt){var el=document.getElementById(id);if(el)el.textContent=txt;}
+function setV(id,short,long){
+  var s=document.getElementById(id+'_s');
+  var l=document.getElementById(id+'_l');
+  if(s)s.textContent=short;
+  if(l)l.textContent=long||short;
+}
 function showTab(id,btn){
   document.querySelectorAll('.tab-panel').forEach(function(p){p.classList.remove('active');});
   document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.remove('active');});
